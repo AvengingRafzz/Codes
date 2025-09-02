@@ -1,0 +1,7 @@
+
+print(car1.model)
+print(car1.year)
+print(car1.color)
+
+car1.drive()
+car1.stop()

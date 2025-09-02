@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %} Home {% endblock title %}
+{% block body %}
+
+<div class="container">
+    <h2>Please share your feedback</h2>
+
+    <form action="{{ url_for('createFB') }}" method="post">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email ID</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <div class="mb-3">
+            <label for="comm" class="form-label">Comment</label>
+            <textarea class="form-control" id="comm" name="comm" rows="3" required></textarea>
+        </div>
+        <div class="mb-3">
+            <button type="submit" class="btn btn-outline-primary">Submit</button>
+            <a href="{{ url_for('readFB') }}" class="btn btn-outline-success">View Feedbacks</a>
+        </div>
+        <div class="mb-3">
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+
+        </div>
+    </form>
+
+</div>
+
+{% endblock body %}

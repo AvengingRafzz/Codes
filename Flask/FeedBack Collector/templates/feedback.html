@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %} Feedback {% endblock title %}
+
+{% block body %}
+
+<div class="container my-3">
+    <h2>Feedback Results</h2>
+    <table class="table">
+        {% if allFeedback|length == 0 %}
+        <div class="text-bg-danger p-3">No Records Found</div>
+        {% else %}
+        <thead>
+            <tr>
+                <th scope="col">SNo.:</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Time</th>
+                <th scope="col">Comment</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fb in allFeedback %}
+            <tr>
+                <th scope="row">{{loop.index}}</th>
+                <td>{{fb.name}}</td>
+                <td>{{fb.email}}</td>
+                <td>{{fb.date_created}}</td>
+                <td>{{fb.comm}}</td>
+                <td>
+                    <a href="/delete/{{fb.sno}}" type="button" class="btn btn-outline-danger btn-sm mx-1">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock body %}
